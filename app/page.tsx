@@ -281,7 +281,22 @@ export default function Home() {
           </aside>
 
           <aside className="install-warning">
-            <strong>Windows black screen?</strong>
+            <strong>Cutscenes stay black on Windows?</strong>
+            <p>
+              If the game starts but movies stay black after you run the Movie
+              Patcher, try the optional{" "}
+              <a href="https://github.com/MAO-TLs/white-album-2/releases/tag/v2.1.1-movie-rc1">
+                Movie Packet Repair (RC1)
+              </a>
+              . Close the game, then merge the ZIP&apos;s <code>Movie Patcher</code>{" "}
+              folder into the game folder beside <code>WA2.exe</code>. Open
+              that folder and run <code>Repair Movies (Windows).cmd</code>. Keep
+              the backups until you&apos;ve replayed the affected cutscene.
+            </p>
+          </aside>
+
+          <aside className="install-warning">
+            <strong>Black screen at startup on Windows?</strong>
             <p>
               Install Microsoft&apos;s{" "}
               <a href="https://www.microsoft.com/en-us/download/details.aspx?id=8109">

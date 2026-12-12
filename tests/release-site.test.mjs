@@ -62,8 +62,11 @@ test("exports the release, script, and audit pages", async () => {
   assert.match(home, /DirectX End-User Runtimes/i);
   assert.match(
     home,
-    /Windows black screen/i,
+    /Black screen at startup on Windows/i,
   );
+  assert.match(home, /Cutscenes stay black on Windows/i);
+  assert.match(home, /href="https:\/\/github\.com\/MAO-TLs\/white-album-2\/releases\/tag\/v2\.1\.1-movie-rc1"/);
+  assert.match(home, /Repair Movies \(Windows\)\.cmd/);
   assert.match(home, /GPT-6 Astra/i);
   assert.match(home, /gambs/i);
   assert.match(home, /href=["']\.\/script\/\?route=intro&amp;script=1001/i);
