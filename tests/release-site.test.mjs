@@ -26,7 +26,7 @@ test("exports the release, script, and audit pages", async () => {
   ]);
 
   assert.ok(home.includes("<h1>WHITE<br/>ALBUM 2</h1>"));
-  assert.match(home, /release-label">Version/i);
+  assert.match(home, /release-label">Patch version/i);
   assert.match(home, /v2\.1\.0/i);
   assert.match(home, /WHITE ALBUM 2 Special Contents/i);
   assert.doesNotMatch(home, /Mini After Story|Coming soon/i);
@@ -35,7 +35,7 @@ test("exports the release, script, and audit pages", async () => {
   assert.match(home, /Back up the originals/i);
   assert.doesNotMatch(home, /Special Contents movie/i);
   assert.doesNotMatch(home, /Special Contents mv000\.pak/i);
-  assert.match(home, /Download complete release/i);
+  assert.match(home, /Download English patch/i);
   assert.match(home, /614\.4 MB/i);
   assert.match(home, /Release notes/i);
   assert.match(home, /two translated digital novels/i);
@@ -79,7 +79,7 @@ test("exports the release, script, and audit pages", async () => {
   assert.match(script, /Script Version v2\.1\.0/i);
   assert.match(script, /77,198/i);
   assert.doesNotMatch(script, /including every Special Contents script/i);
-  assert.match(audit, /Todokanai TL audit/i);
+  assert.match(audit, /Todokanai TL translation audit/i);
   assert.match(audit, /Source-only editorial audit/i);
   assert.match(audit, /Confirmed findings/i);
   assert.match(audit, /Borderline calls withheld/i);
@@ -133,7 +133,7 @@ test("exports the release, script, and audit pages", async () => {
     sourceCss,
     /@media \(max-width: 640px\)[\s\S]*?\.nav\s*\{[\s\S]*?min-height: 74px/,
   );
-  assert.match(script, /Display Todokanai TL for comparison/i);
+  assert.match(script, /Compare with Todokanai TL/i);
   assert.match(script, /Search scope/i);
   assert.match(script, /All scripts/i);
   assert.match(script, /Current script/i);
@@ -507,7 +507,7 @@ test("keeps full-corpus search lazy, shareable, and navigable", async () => {
     /PreparedConcordanceLine|PreparedTodokanaiLine|compactHaystack/,
   );
   assert.match(source, /setTodokanaiConcordance\(null\)/);
-  assert.match(source, /Display Todokanai TL errors/i);
+  assert.match(source, /Show errors/i);
   assert.doesNotMatch(source, /Off by default/i);
   assert.match(source, /lines available in this script/i);
   assert.match(source, /adjudicated error/);

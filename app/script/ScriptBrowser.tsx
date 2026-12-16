@@ -1421,7 +1421,7 @@ export function ScriptBrowser() {
               setCorpusLimit(CORPUS_BATCH_SIZE);
             }}
           />
-          <span>Display Todokanai TL for comparison</span>
+          <span>Compare with Todokanai TL</span>
           <small aria-live="polite">{comparisonStatus}</small>
         </label>
         {showTodokanai ? (
@@ -1441,7 +1441,7 @@ export function ScriptBrowser() {
                   setShowTodokanaiErrors(nextShowErrors);
                 }}
               />
-              <span>Display Todokanai TL errors</span>
+              <span>Show errors</span>
             </label>
             <small className="comparison-errors-status" aria-live="polite">
               {editorialStatus}

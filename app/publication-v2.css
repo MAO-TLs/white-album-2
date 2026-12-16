@@ -1,0 +1,111 @@
+/* MAO publication v2. Sync locally from the catalog; leave palettes, art and game screens to each title. */
+.nav.shell .wordmark { white-space: nowrap; flex: none; }
+.nav.shell { min-height: 92px; }
+.nav.shell .nav-links { align-items: center; }
+.nav.shell .nav-links > :is(a,details) { font-size: 13px; }
+.nav.shell [aria-current="page"], .nav.shell details:has([aria-current]) > summary {
+  text-decoration: underline; text-underline-offset: 6px;
+}
+.nav.shell details { position: relative; }
+.nav.shell summary, .reader-help { cursor: pointer; }
+.nav.shell details > div {
+  position: absolute; z-index: 10; right: 0; top: calc(100% + 8px);
+  width: max-content; padding: 8px; background: white; color: #222;
+  box-shadow: 0 4px 22px #0003; text-align: left;
+}
+.nav.shell details > div a, .nav.shell details > div a:is(:hover,[aria-current]) { display: block !important; padding: 12px; color: #222; border: none; }
+.nav.shell details > div a:hover { background: #0001; }
+:is(.nav.shell,.reader-controls,.hero-actions,.tsuki-release-actions,.section,.mao-site-section) :focus-visible,
+.reader-help:focus-within { outline: 2px solid currentColor; outline-offset: 3px; }
+:is(.hero-copy .dek,.tsuki-release-hero-copy .tsuki-release-dek) { font-size: 24px; line-height: 1.55; }
+:is(.hero-actions .button,.tsuki-release-actions .mao-site-button) {
+  min-height: 54px; box-sizing: border-box; justify-content: center;
+}
+:is(.hero-copy .compatibility,.tsuki-release-hero-copy .tsuki-release-compatibility) {
+  font-size: 12px; line-height: 18px; overflow-wrap: anywhere;
+}
+:is(.section .section-heading,.mao-site-section .mao-site-section-heading) h2 {
+  font-size: clamp(40px,6vw,68px); line-height: 1.02;
+}
+:is(.install-steps,.support-grid,.install-warning,.tsuki-play-section) :is(p,code),
+.install-section .install-requirement, .section .report-link { overflow-wrap: anywhere; }
+:is(.install-steps,.support-grid,.install-warning,.tsuki-play-section) p,
+.install-section .install-requirement, .section .report-link { font-size: 14px; line-height: 24px; }
+.section .report-link { margin-block: 24px 0; }
+.reader-help { display: none; }
+.reader-intro.shell h1 { line-height: 1.02; }
+.reader-controls :is(.control,fieldset,.script-picker,select) { min-width: 0; }
+.reader-controls .scope-options span { text-align: center; }
+.reader-controls :is(select,input[type=search],input[type=text]) { min-height: 42px; font-size: 13px; }
+.reader-shell .script-meta h2 { font-size: 30px; line-height: 1.075; }
+.line-ja .long-reading {
+  display: inline-block; vertical-align: bottom; max-width: 100%; overflow-x: auto;
+  white-space: nowrap; padding-block: .25em;
+}
+@media (max-width: 700px) {
+  .nav.shell {
+    min-height: 74px !important; height: auto !important; box-sizing: border-box;
+    padding-block: 8px !important; gap: 6px !important; flex-wrap: wrap !important;
+    flex-direction: row !important; justify-content: space-between; align-content: center; align-items: center !important;
+  }
+  .nav.shell .nav-links {
+    gap: clamp(8px, 2.65vw, 16px) !important; flex-wrap: nowrap !important;
+    width: auto !important; max-width: 100%; white-space: nowrap;
+  }
+  .nav.shell .nav-links > :is(a,details), .nav.shell summary {
+    font-size: clamp(11px, 3vw, 12px) !important; letter-spacing: 0; line-height: 20px;
+    padding-block: 2px !important; min-height: 24px !important;
+  }
+  .nav.shell .wordmark { font-size: clamp(10px, 2.95vw, 12px) !important; letter-spacing: .12em !important; }
+  .nav.shell .nav-links > a { display: block !important; }
+  .nav.shell .nav-links > details { padding: 0 !important; }
+  .nav.shell:has(.nav-links > :nth-child(5)) { flex-direction: column !important; align-items: flex-start !important; align-content: flex-start; justify-content: center; }
+  .nav.shell .nav-links > details > div { right: -20px; }
+  .hero-copy:has(h1[data-long-title]) { --mobile-title: 12vw; }
+  .hero-copy h1[data-single-title] { font-size: min(13vw,60px) !important; }
+  .hero-copy h1, .tsuki-release-hero-copy h1 {
+    font-size: clamp(40px, var(--mobile-title, 14vw), 60px) !important; line-height: .92 !important;
+  }
+  .hero-copy .dek,.tsuki-release-hero-copy .tsuki-release-dek { font-size: 18px !important; line-height: 28px !important; }
+  .hero-copy .hero-actions,.tsuki-release-hero-copy .tsuki-release-actions { display: grid; grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .hero-actions .button,.tsuki-release-actions .mao-site-button { width: 100% !important; min-height: 54px !important; }
+  .hero-copy .compatibility,.tsuki-release-hero-copy .tsuki-release-compatibility { font-size: 13px !important; line-height: 20px !important; }
+  :is(.section .section-heading,.mao-site-section .mao-site-section-heading) h2 { font-size: 40px !important; line-height: 1.025 !important; }
+  :is(.install-steps,.support-grid,.install-warning,.tsuki-play-section) p,
+  .install-section .install-requirement, .section .report-link { font-size: 15px; line-height: 24px; }
+  .reader-intro.shell { padding-block: 20px !important; }
+  .reader-intro.shell .eyebrow {
+    margin: 0 0 8px !important; font: 800 11px/16px Inter,sans-serif !important; letter-spacing: .11em !important;
+  }
+  .reader-intro.shell h1 { font-size: 46px !important; line-height: 1.02 !important; }
+  .reader-intro.shell:has(.reader-help) { padding-bottom: 12px !important; }
+  .reader-intro.shell:has(.reader-help) h1 { font-size: 36px !important; margin: 0 !important; }
+  .reader-help {
+    display: flex; align-items: center; gap: 6px; width: fit-content; position: relative;
+    margin-top: 6px; min-height: 32px; font: 600 14px/20px Inter,sans-serif;
+  }
+  .reader-help input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .reader-help::before { content: "▸"; }
+  .reader-help:has(:checked)::before { content: "▾"; }
+  .reader-intro.shell .reader-help + p { margin-block: 8px; font: 15px/1.55 Inter,sans-serif; }
+  .reader-help:has(input:not(:checked)) + p { display: none; }
+  .reader-shell.shell { padding-top: 16px !important; }
+  .reader-shell .reader-controls, .reader-controls {
+    gap: 10px !important; padding: 12px !important; position: static !important;
+  }
+  .reader-controls :is(select,input[type=search],input[type=text]) { font-size: 16px !important; min-height: 44px !important; }
+  .reader-controls :is(.script-picker button,.scope-options span) { min-height: 44px; }
+  .reader-shell .script-meta { margin-block: 18px 12px !important; gap: 4px !important; }
+  .reader-shell .script-meta h2 { font-size: 24px !important; line-height: 1.12 !important; }
+}
+@media (min-width: 701px) {
+  .reader-intro.shell h1 { font-size: clamp(50px,6vw,78px); }
+  .reader-intro.shell .eyebrow { margin: 0 0 16px; }
+  .reader-intro.shell h1 + p, .reader-intro.shell #reader-guide { margin: 18px 0 0; }
+}
+@media (max-width: 360px) {
+  .nav.shell:has(.nav-links > :nth-child(4)) {
+    flex-direction: column !important; align-items: flex-start !important;
+    align-content: flex-start; justify-content: center;
+  }
+}

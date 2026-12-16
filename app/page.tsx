@@ -67,19 +67,15 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href={completeDownloadUrl}>
-                Download complete release
+                Download English patch
                 <span aria-hidden="true">↓</span>
               </a>
               <a className="button button-secondary" href="./script/">
-                Script
+                Read script
                 <span aria-hidden="true">→</span>
               </a>
             </div>
-            <p className="compatibility">
-              614.4 MB · <a href={releaseNotesUrl}>Release notes</a> · Patch version
-              v2.1.0 · Windows + Wine/CrossOver · Japanese Extended Edition
-              required · <a href="#install">Installation instructions</a>
-            </p>
+            <p className="compatibility">Japanese Extended Edition required · Windows + Wine/CrossOver · 614.4 MB · <a href="#install">Installation instructions</a> · <a href={releaseNotesUrl}>Release notes</a></p>
           </div>
 
           <div aria-hidden="true" />
@@ -89,15 +85,15 @@ export default function Home() {
       <section className="release-strip" aria-label="Release information">
         <div className="shell release-grid">
           <div>
-            <span className="release-label">Version</span>
+            <span className="release-label">Patch version</span>
             <strong>v2.1.0</strong>
           </div>
           <div>
-            <span className="release-label">Script coverage</span>
+            <span className="release-label">Coverage</span>
             <strong>Main game + <em>Special Contents</em></strong>
           </div>
           <div>
-            <span className="release-label">Lines</span>
+            <span className="release-label">Reader passages</span>
             <strong>77,198</strong>
           </div>
           <div>
@@ -329,6 +325,7 @@ export default function Home() {
             <dd>gambs</dd>
           </div>
         </dl>
+        <p className="report-link">Found a problem? <a href="mailto:mao-tls@proton.me">Email MAO</a> with the patch version and operating system and a screenshot or passage link.</p>
       </section>
 
       <SiteFooter />

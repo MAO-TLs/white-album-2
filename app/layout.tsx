@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./wordmark.css";
 import "./globals.css";
+import "./publication-v2.css";
 
 export const dynamic = "force-static";
 

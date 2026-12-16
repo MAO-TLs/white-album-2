@@ -50,9 +50,9 @@ export default function ScriptPage() {
           currentPage="script"
         />
         <div className="reader-intro shell">
-          <p className="eyebrow">Script version v2.1.0</p>
+          <p className="eyebrow">WHITE ALBUM 2 · Script version v2.1.0</p>
           <h1>Script browser</h1>
-          <p>
+          <label className="reader-help"><input type="checkbox" aria-controls="reader-guide" />Reader help</label><p id="reader-guide">
             Search the complete 77,198-line corpus or read any of its 254
             scripts beside the v2.1.0 MAO English translation. An optional
             comparison with the earlier Todokanai TL and bundled WA2Analysis

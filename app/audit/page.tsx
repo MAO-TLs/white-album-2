@@ -138,7 +138,7 @@ export default function AuditPage() {
         />
         <div className="reader-intro audit-intro shell">
           <p className="eyebrow">Source-only editorial audit</p>
-          <h1>Todokanai TL audit</h1>
+          <h1>Todokanai TL translation audit</h1>
           <p>
             Published findings are checked against the Japanese and its scene context.
             The dossiers collect recurring patterns, with explicit limits on each claim.
