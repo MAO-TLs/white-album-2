@@ -1,11 +1,4 @@
 /* MAO publication v2. Sync locally from the catalog; leave palettes, art and game screens to each title. */
-.nav.shell .wordmark { white-space: nowrap; flex: none; }
-.nav.shell { min-height: 92px; }
-.nav.shell .nav-links { align-items: center; }
-.nav.shell .nav-links > :is(a,details) { font-size: 13px; }
-.nav.shell [aria-current="page"], .nav.shell details:has([aria-current]) > summary {
-  text-decoration: underline; text-underline-offset: 6px;
-}
 .nav.shell details { position: relative; }
 .nav.shell summary, .reader-help { cursor: pointer; }
 .nav.shell details > div {
@@ -43,23 +36,6 @@
   white-space: nowrap; padding-block: .25em;
 }
 @media (max-width: 700px) {
-  .nav.shell {
-    min-height: 74px !important; height: auto !important; box-sizing: border-box;
-    padding-block: 8px !important; gap: 6px !important; flex-wrap: wrap !important;
-    flex-direction: row !important; justify-content: space-between; align-content: center; align-items: center !important;
-  }
-  .nav.shell .nav-links {
-    gap: clamp(8px, 2.65vw, 16px) !important; flex-wrap: nowrap !important;
-    width: auto !important; max-width: 100%; white-space: nowrap;
-  }
-  .nav.shell .nav-links > :is(a,details), .nav.shell summary {
-    font-size: clamp(11px, 3vw, 12px) !important; letter-spacing: 0; line-height: 20px;
-    padding-block: 2px !important; min-height: 24px !important;
-  }
-  .nav.shell .wordmark { font-size: clamp(10px, 2.95vw, 12px) !important; letter-spacing: .12em !important; }
-  .nav.shell .nav-links > a { display: block !important; }
-  .nav.shell .nav-links > details { padding: 0 !important; }
-  .nav.shell:has(.nav-links > :nth-child(5)) { flex-direction: column !important; align-items: flex-start !important; align-content: flex-start; justify-content: center; }
   .nav.shell .nav-links > details > div { right: -20px; }
   .hero-copy:has(h1[data-long-title]) { --mobile-title: 12vw; }
   .hero-copy h1[data-single-title] { font-size: min(13vw,60px) !important; }
@@ -103,9 +79,82 @@
   .reader-intro.shell .eyebrow { margin: 0 0 16px; }
   .reader-intro.shell h1 + p, .reader-intro.shell #reader-guide { margin: 18px 0 0; }
 }
-@media (max-width: 360px) {
-  .nav.shell:has(.nav-links > :nth-child(4)) {
-    flex-direction: column !important; align-items: flex-start !important;
-    align-content: flex-start; justify-content: center;
-  }
+/* Shared by the catalog and mission. Pinned in game styles by tools/publication/sync.mjs. */
+.catalog-header {
+  background: #0f1c29;
+  color: white;
+  border-bottom: 1px solid #ffffff22;
+}
+.catalog-header .nav-links { color: #e6ebef; }
+.catalog-header .nav-links a:hover { color: #ead5a6; }
+.catalog-header .nav-links a[aria-current] { color: white; text-decoration-color: #ead5a6; }
+.catalog-header a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+nav.nav.shell {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  justify-content: space-between;
+  flex-flow: row wrap;
+  gap: 6px 20px;
+  width: min(1180px, 100% - 80px);
+  margin-inline: auto;
+  min-height: 72px;
+  padding-block: 8px;
+  font: 600 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+nav.nav.shell .wordmark {
+  flex: none;
+  white-space: nowrap;
+  max-width: none;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+nav.nav.shell .nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 25px;
+  width: auto;
+  max-width: 100%;
+  font: inherit;
+}
+nav.nav.shell .nav-links > :is(a, details), nav.nav.shell summary {
+  display: block;
+  box-sizing: border-box;
+  font: inherit;
+  letter-spacing: normal;
+  white-space: nowrap;
+  min-height: 24px;
+  padding-block: 6px;
+}
+nav.nav.shell details > summary { display: list-item; min-height: 0; padding-block: 0; }
+nav.nav.shell .nav-links [aria-current="page"],
+nav.nav.shell details:has([aria-current]) > summary {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+@media (max-width: 1150px) {
+  nav.nav.shell { min-height: 68px; }
+}
+@media (max-width: 930px) {
+  nav.nav.shell { width: calc(100% - 40px); }
+  nav.nav.shell .nav-links { column-gap: 14px; }
+}
+@media (max-width: 700px) {
+  nav.nav.shell { min-height: 64px; padding-block: 6px; gap: 4px 12px; font-size: 13px; }
+  nav.nav.shell .nav-links { column-gap: clamp(9px, 2.8vw, 14px); }
+  nav.nav.shell .nav-links > a, nav.nav.shell details > summary { padding-block: 4px; }
+  nav.nav.shell .nav-links > details { padding-block: 0; }
+  nav.nav.shell .wordmark { letter-spacing: .09em; }
+}
+@media (max-width: 550px) {
+  nav.nav.shell { width: calc(100% - 32px); }
+  nav.nav.shell .wordmark { font-size: clamp(12px, 3.45vw, 14px); }
+  nav.nav.shell .nav-links { font-size: 12px; }
 }
