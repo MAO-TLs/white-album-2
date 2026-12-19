@@ -84,7 +84,7 @@ npm run build
 
 - Project Lead: MAO
 - Translator: GPT-6 Astra
-- Special Thanks: gambs
+- Special Thanks: The People
 
 This is an unofficial, noncommercial fan translation. A legally obtained
 Japanese copy of *WHITE ALBUM 2* is required.

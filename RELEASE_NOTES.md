@@ -2,7 +2,7 @@
 
 Project Lead: MAO  
 Translator: GPT-6 Astra  
-Special Thanks: gambs
+Special Thanks: The People
 
 This update restores 16 main-game dialogue lines with words audible in the recordings but missing from the written Japanese script. The additions were transcribed from Japanese audio, checked with a second transcription model, and edited in scene context.
 

@@ -162,7 +162,7 @@ CREDITS = """WHITE ALBUM 2 ENGLISH PATCH
 
 Project Lead: MAO
 Translator: GPT-5.6 Sol
-Special Thanks: gambs
+Special Thanks: The People
 
 Technical patch base
 Todokanai TL
