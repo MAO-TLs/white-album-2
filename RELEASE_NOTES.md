@@ -4,6 +4,8 @@
 - Translator: GPT-6.3 Astra
 - Special Thanks: The People
 
+**v3.0.0 whisper follow-up:** If you already installed the audio hotfix, replace only the main game’s `en.pak` for your platform. This update revises two whispered lines against the recordings and fixes spacing in three others.
+
 **v3.0.0 audio hotfix:** If you downloaded the original v3.0.0, download the ZIP again. Replace the main game’s `en.pak` from the correct platform folder and refresh the Audio Drama folder. The update marks two quiet asides by Setsuna, revises six subtitle passages and restores a sung refrain. No need to reinstall Special Contents, the novels or movies.
 
 The initial edition revised 36,919 of 80,166 entries across the main game, Special Contents, both digital novels and all eleven audio dramas. The revision focuses on character voices, recurring dialogue and the way the narration shifts between past and present. The [bilingual reader](https://mao-tls.github.io/white-album-2/script/) includes all 77,198 written entries.

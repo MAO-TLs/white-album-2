@@ -1499,6 +1499,21 @@ test("Japanese source endings stay outside audio-added spans", () => {
   }
 });
 
+test('audited whispers keep the spoken sense and word boundaries', () => {
+  for (const [script, n, fragment] of [
+    ['closing-2027', 164, 'I don’t want to sit here'],
+    ['closing-2317', 137, 'isn’t it? …If'],
+    ['coda-3012', 164, 'be… I knew'],
+    ['coda-3012', 165, 'this, it’ll'],
+    ['coda-3209', 60, 'worse than amateur'],
+  ]) {
+    const {lines} = JSON.parse(readFileSync(new URL(`../public/script-data/${script}.json`, import.meta.url)));
+    const line = lines.find(l => l.line === n);
+    assert.ok(line.english.includes(fragment));
+    assert.equal(line.whispers.map(span => line.english.slice(...span)).join(''), line.english);
+  }
+});
+
 test('Setsuna drops her voice only for the two questions during the introduction', () => {
   const {lines} = JSON.parse(readFileSync(new URL('../public/script-data/closing-2031.json', import.meta.url)));
   for (const [n, text] of [[347, 'What are we calling you?'], [348, 'Are you sure you’re okay with that, Haruki?']]) {

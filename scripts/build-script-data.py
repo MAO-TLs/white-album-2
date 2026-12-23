@@ -23,7 +23,7 @@ FINAL_PATH = (
     / "outputs/wa2-retranslation/runs/astra_63/hotfix_audio"
     / "materialized_editorial/corpora/main.jsonl"
 )
-FINAL_SHA256 = "bbf4a12c76b3e5cc42c32b3bfe8b04631e66c2dac3a6b6eca8b3f3a7c92a20a6"
+FINAL_SHA256 = "d544845fe2b939a3484f765832e66ade14c9727cd6cabb80e474c188eb87eb87"
 SPEAKER_PATH = (
     WORKSPACE_ROOT
     / "outputs/wa2-retranslation/runs/literary_reauthor_v1_2/v1_2_4"
