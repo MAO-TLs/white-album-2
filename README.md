@@ -4,11 +4,11 @@ Release site and public script browser for the MAO English translation of
 *WHITE ALBUM 2*.
 
 [Project site](https://mao-tls.github.io/white-album-2/) ·
-[Complete v2.1.0 release](https://github.com/MAO-TLs/white-album-2/releases/download/v2.1.0/White_Album_2_Complete_English_Release_v2.1.0.zip)
+[Complete v3.0.0 release](https://github.com/MAO-TLs/white-album-2/releases/download/v3.0.0/White_Album_2_Complete_English_Release_v3.0.0.zip)
 
 ## Release
 
-- Version: `v2.1.0`
+- Version: `v3.0.0`
 - Coverage: Introductory Chapter, Closing Chapter, Coda,
   *WHITE ALBUM 2 Special Contents*, all eleven audio dramas, all fifteen
   main-game movies, and two translated digital novels
@@ -17,11 +17,9 @@ Release site and public script browser for the MAO English translation of
 - Optional comparison: Todokanai TL English and the WA2Analysis prose bundled
   with its Special Contents release are displayed only where aligned
 - Complete archive SHA-256:
-  `1f4816007979dbd80b9a0ddd81538f7cfb2dfb17bfc033450053010aedb35dfe`
+  `54f563e68321dec0e0bfc4d44caca2dec7b73811d71900fe08e9aa86e4556e53`
 
-Version 2.1.0 restores 16 main-game dialogue lines from Japanese audio and adds
-span-level whisper formatting and audio-source markings to the reader.
-Supplementary components are carried forward unchanged from v2.0.0.
+Version 3.0.0 revises 36,919 entries across the main game, Special Contents, digital novels and audio dramas. It retains the audio restorations and macOS launcher from v2.1.0.
 
 See [release notes](RELEASE_NOTES.md) for the changes and verification scope.
 
@@ -83,7 +81,7 @@ npm run build
 ## Credits
 
 - Project Lead: MAO
-- Translator: GPT-6 Astra
+- Translator: GPT-6.3 Astra
 - Special Thanks: The People
 
 This is an unofficial, noncommercial fan translation. A legally obtained

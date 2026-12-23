@@ -27,7 +27,7 @@ test("exports the release, script, and audit pages", async () => {
 
   assert.ok(home.includes("<h1>WHITE<br/>ALBUM 2</h1>"));
   assert.match(home, /release-label">Patch version/i);
-  assert.match(home, /v2\.1\.0/i);
+  assert.match(home, /v3\.0\.0/i);
   assert.match(home, /WHITE ALBUM 2 Special Contents/i);
   assert.doesNotMatch(home, /Mini After Story|Coming soon/i);
   assert.match(home, /Project Lead/i);
@@ -47,7 +47,7 @@ test("exports the release, script, and audit pages", async () => {
   assert.match(home, /tested and confirmed working by users on[\s\S]*Windows and Mac via Wine\/CrossOver/i);
   assert.match(
     home,
-    /White_Album_2_Complete_English_Release_v2\.1\.0\.zip/i,
+    /White_Album_2_Complete_English_Release_v3\.0\.0\.zip/i,
   );
   assert.match(
     home,
@@ -67,7 +67,7 @@ test("exports the release, script, and audit pages", async () => {
   assert.match(home, /Cutscenes stay black on Windows/i);
   assert.match(home, /href="https:\/\/github\.com\/MAO-TLs\/white-album-2\/releases\/tag\/v2\.1\.1-movie-rc1"/);
   assert.match(home, /Repair Movies \(Windows\)\.cmd/);
-  assert.match(home, /GPT-6 Astra/i);
+  assert.match(home, /GPT-6.3 Astra/i);
   assert.match(home, /The People/i);
   assert.match(home, /href=["']\.\/script\/\?route=intro&amp;script=1001/i);
   assert.match(home, /href=["']\.\/script\/\?route=closing&amp;script=2001/i);
@@ -76,7 +76,7 @@ test("exports the release, script, and audit pages", async () => {
   assert.match(home, /wa2-winter-night-960\.webp/i);
   assert.match(home, /wa2-winter-night\.webp/i);
   assert.match(script, /Script browser/i);
-  assert.match(script, /Script Version v2\.1\.0/i);
+  assert.match(script, /Script Version v3\.0\.0/i);
   assert.match(script, /77,198/i);
   assert.doesNotMatch(script, /including every Special Contents script/i);
   assert.match(audit, /Todokanai TL translation audit/i);
@@ -173,7 +173,7 @@ test("exports the release, script, and audit pages", async () => {
   assert.match(notFound, /href=["']\/white-album-2\/audit\/["']/i);
 });
 
-test("publishes the inherited repairs through the v1.3.6 corrections", async () => {
+test("publishes the v3.0.0 readings of previously corrected passages", async () => {
   const payloads = await Promise.all(
     ["intro-1006", "closing-2005", "closing-2012", "closing-2507", "coda-3210"].map(
       (name) =>
@@ -186,27 +186,15 @@ test("publishes the inherited repairs through the v1.3.6 corrections", async () 
     payloads.flatMap((payload) => payload.lines).map((line) => [line.ref, line.english]),
   );
 
-  assert.equal(
-    lines.get("wa2:ic:1006:27"),
-    "Ogiso had called late the night before—just before one in the morning.",
-  );
-  assert.equal(
-    lines.get("wa2:cc:2012:512"),
-    "It was already three in the morning. In other words, Wednesday, 27:00.",
-  );
-  assert.equal(
-    lines.get("wa2:cc:2507:4"),
-    "It was now 1:15 a.m., late Saturday night…",
-  );
-  assert.equal(
-    lines.get("wa2:coda:3210:736"),
-    "By that reckoning, it was still the night of February twenty-ninth—",
-  );
+  assert.equal(lines.get("wa2:ic:1006:27"), "Ogiso had called last night at almost twenty-five hundred hours… one in the morning, that is.");
+  assert.equal(lines.get("wa2:cc:2012:512"), "It was already three in the morning. …In other words, the twenty-seventh hour of Wednesday.");
+  assert.equal(lines.get("wa2:cc:2507:4"), "It was a quarter past one on Saturday night. Also known as Sunday morning…");
+  assert.equal(lines.get("wa2:coda:3210:736"), "It was February 29, 25:30.");
   assert.equal(
     lines.get("wa2:cc:2005:91"),
     "“Mr. Satou! What is going on here?!”",
   );
-  assert.match(lines.get("wa2:cc:2005:95"), /Hamburg steak combo/);
+  assert.equal(lines.get("wa2:cc:2005:95"), "“Thank you for waiting. The hamburger steak combo with cheese and the mixed pizza. …Careful, please. The iron plate’s hot.”");
   assert.equal(lines.get("wa2:cc:2005:149"), "“…What is it, boss?”");
 
   const intro = JSON.parse(
@@ -234,21 +222,12 @@ test("publishes the inherited repairs through the v1.3.6 corrections", async () 
   const v131Lines = new Map(
     v131Payloads.flatMap((payload) => payload.lines).map((line) => [line.ref, line.english]),
   );
-  assert.equal(
-    v131Lines.get("wa2:ic:1009:208"),
-    "Probably no one at school could have imagined things turning out this way. Two days ago, neither could I.",
-  );
-  assert.equal(
-    v131Lines.get("wa2:ic:1011_030:162"),
-    "I wanted to go back two days, point at myself, and laugh—the idiot who’d said, “I’ll take this”… and then, “Please engrave her name inside.”",
-  );
+  assert.equal(v131Lines.get("wa2:ic:1009:208"), "Who at school could’ve seen that coming? I doubt anyone could have… anyone at all, including me two days ago.");
+  assert.equal(v131Lines.get("wa2:ic:1011_030:162"), "I wanted to go back two days and point and laugh at myself for saying, “I’ll take this one”… and then actually saying, “And could you engrave her name in it?”");
   assert.equal(v131Lines.get("wa2:cc:2033:76"), "‘Hope you’re holding up. Hamada here.’");
   assert.equal(v131Lines.get("wa2:cc:2033:77"), "Barely.");
-  assert.match(
-    v131Lines.get("wa2:coda:5002:5"),
-    /piano, where her mother had given up on her/,
-  );
-  assert.match(v131Lines.get("wa2:coda:5102:105"), /Back then, Haruki never came/);
+  assert.equal(v131Lines.get("wa2:coda:5002:5"), "Even so, Kazusa now had a brand-new driver’s license.\n\n…A week later, after practicing and studying on her own, she’d passed the test on her first try.\n\nNever mind the driving. What would that class rep, always so eager to teach her something, say if he knew she’d scored a ninety on the written test first time out? Even then, that ridiculous little fantasy had given her a certain satisfaction.\n\nKazusa knew.\n\nShe could do anything she set her mind to.\n\nExcept at the piano, where her mother had given up on her.");
+  assert.equal(v131Lines.get("wa2:coda:5102:105"), "“Ah, aha…”\n\nSnow began to fall.\n\nHere, where there was no one left but Setsuna.\n\n“Ahaha… haha…”\n\nIn the freezing air.\n\nShe looked up. Falling from the sky, just as it had two years ago today, the white mark of betrayal…\n\n…This time it was real.\n\nThat time, Haruki hadn’t come.\n\nAnd now Haruki had gone.\n\nThat time, he’d betrayed Setsuna.");
 
   const v132Payloads = await Promise.all(
     [
@@ -268,34 +247,16 @@ test("publishes the inherited repairs through the v1.3.6 corrections", async () 
   const v132Lines = new Map(
     v132Payloads.flatMap((payload) => payload.lines).map((line) => [line.ref, line.english]),
   );
-  assert.equal(
-    v132Lines.get("wa2:cc:2007:8"),
-    "The samurai was saved by an ogre woman, and the two fell in love, only for her own older sister to execute her as a traitor…",
-  );
-  assert.equal(
-    v132Lines.get("wa2:cc:2408:188"),
-    "“You don’t have to be so cold. We’ve slept together plenty of times.”",
-  );
+  assert.equal(v132Lines.get("wa2:cc:2007:8"), "It turns out a demon woman saves the samurai’s life, the two of them fall in love, her own big sister has her put to death as a traitor…");
+  assert.equal(v132Lines.get("wa2:cc:2408:188"), "“Don’t be so cold. …Not after all those times we slept together.”");
   assert.equal(
     v132Lines.get("wa2:cc:2516:910"),
     "You moaned with such pleasure when we made love…",
   );
-  assert.equal(
-    v132Lines.get("wa2:coda:3012:559"),
-    "The only thing I didn’t know was how to exploit that weakness—how to win when someone turned that tactic on me.",
-  );
-  assert.equal(
-    v132Lines.get("wa2:coda:3013:1096"),
-    "“I kissed you first. I slept with you first. …I fell in love with you first.”",
-  );
-  assert.equal(
-    v132Lines.get("wa2:coda:3013:1225"),
-    "‘I kissed you first. I slept with you first. …I fell in love with you first.’",
-  );
-  assert.equal(
-    v132Lines.get("wa2:cc:2313:974"),
-    "‘＞The roast beef seems to have worked.\n＞It isn’t dry, and I think I did rather well.’",
-  );
+  assert.equal(v132Lines.get("wa2:coda:3012:559"), "All I don’t know is how to get at that weak point. How to win when somebody uses it against me.");
+  assert.equal(v132Lines.get("wa2:coda:3013:1096"), "“The first to kiss him. The first to lie in his arms.\n…The first to fall in love with him.”");
+  assert.equal(v132Lines.get("wa2:coda:3013:1225"), "‘The first to kiss him. The first to lie in his arms.\n…The first to fall in love with him.’");
+  assert.equal(v132Lines.get("wa2:cc:2313:974"), "‘＞I think the roast beef turned out all right.\n＞It’s not dry at all. I may have done a pretty good job, if I do say so myself.’");
   assert.match(v132Lines.get("wa2mas:digital_novel_5205:5205:2"), /＞Sorry, I’m at home/);
 
   const v133Payloads = await Promise.all(
@@ -319,54 +280,24 @@ test("publishes the inherited repairs through the v1.3.6 corrections", async () 
     v133Payloads.flatMap((payload) => payload.lines).map((line) => [line.ref, line.english]),
   );
   assert.equal(v133Lines.get("wa2:cc:2402:43"), "“Come on, wake up. Feeding time.”");
-  assert.equal(
-    v133Lines.get("wa2:cc:2402:45"),
-    "How many buttons had I fastened wrong to end up here?",
-  );
-  assert.equal(
-    v133Lines.get("wa2:cc:2402:52"),
-    "Was I fastening this one wrong now, or had I been fastening them wrong all along…?",
-  );
-  assert.match(
-    v133Lines.get("wa2:coda:5003:109"),
-    /Yet that very awkwardness tugged at her heartstrings\./,
-  );
-  assert.equal(
-    v133Lines.get("wa2:cc:2312:293"),
-    "Her sweet breath brushed my face. In her wet eyes, I saw the beast I’d become.",
-  );
+  assert.equal(v133Lines.get("wa2:cc:2402:45"), "How many buttons did I have to put through the wrong buttonholes to end up here?");
+  assert.equal(v133Lines.get("wa2:cc:2402:52"), "Have I got them wrong now? Or did I have them wrong all along…?");
+  assert.equal(v133Lines.get("wa2:coda:5003:109"), "The finished toy sat a little crooked.\n\nYet that very awkwardness tugged at her heartstrings.\n\nIt looked like a faithful little dog that kept wagging its tail and wagging it, never quite managing to get its master to understand how it felt.\n\nSo Kazusa checked how long she had before she had to leave for school and slept with the dog in her arms for the half hour she had left.\n\nIn her arms, it felt strangely warm.");
+  assert.equal(v133Lines.get("wa2:cc:2312:293"), "Her sweet breath brushed my face. In her glistening eyes I saw my own face. The face of a beast.");
   assert.equal(
     v133Lines.get("wa2:cc:2029:346"),
     "“I told you, it’s okay. I know. I’m only reaping what I sowed.”",
   );
-  assert.match(
-    v133Lines.get("wa2:coda:5101:57"),
-    /I know what today is for you\. I know it could cut either way\./,
-  );
-  assert.match(
-    v133Lines.get("wa2:coda:5003:13"),
-    /She failed to notice that something momentous had begun to take root inside her\./,
-  );
-  assert.equal(
-    v133Lines.get("wa2:cc:2410:476"),
-    "An insult that failed so utterly to pierce my heart… An actress of her caliber should have made that impossible.",
-  );
+  assert.equal(v133Lines.get("wa2:coda:5101:57"), "“I know today could cut both ways for you.”\n\n“Io…”\n\nIo was looking straight at her, and Setsuna looked right back.\n\nOr rather, she looked at herself reflected in Io’s eyes.\n\n“But sooner or later you’ve got to go through it, right? Keep running away and you’ll never get over it. You’ll never get back to the way things were, either.”\n\nThere it all was, written so plainly on her own face. Anxiety, desperation, loneliness, fear.\n\n“…What do you say we take a chance?”");
+  assert.equal(v133Lines.get("wa2:coda:5003:13"), "…The more she thought about it, the more she could hear the class rep lecturing her for making it all up as she went along. “Come on, how was that ever going to work?”\n\n“God, what an amateur… Would it kill you to worry a little…?”\n\nShe was so worried she muttered things she didn’t mean. Then she got scared that deep down she did mean them. Which gave her one more thing to worry about. And so it went.\n\nOf course, Kazusa didn’t notice.\n\nShe didn’t notice the first stirrings of a tremendous change in herself.\n\nShe didn’t notice that what had her so worried, so irritated, so angry was something she hadn’t given a second thought in years. Someone else’s problem.");
+  assert.equal(v133Lines.get("wa2:cc:2410:476"), "For her to lash out at me like that and barely scratch the surface… An actress that good should’ve been able to cut me to the heart.");
   assert.equal(
     v133Lines.get("wa2:cc:2402:868"),
     "“Ahaha, you do look like the type. I couldn’t do the little-girl thing, though. Well, I could probably act my way through it…”",
   );
-  assert.match(
-    v133Lines.get("wa2:coda:3010:111"),
-    /here she was sulking over it with a child’s logic\./,
-  );
-  assert.match(
-    v133Lines.get("wa2mas:digital_novel_5000:5003:109"),
-    /Yet that very awkwardness tugged at her heartstrings\./,
-  );
-  assert.match(
-    v133Lines.get("wa2mas:digital_novel_5100:5102:46"),
-    /conversation had grown too barren even for them/,
-  );
+  assert.equal(v133Lines.get("wa2:coda:3010:111"), "She’d had years to learn that the hard way. And now here she was, pouting and arguing like a kid.");
+  assert.equal(v133Lines.get("wa2mas:digital_novel_5000:5003:109"), "The finished toy sat a little crooked.\n\nYet that very awkwardness tugged at her heartstrings.\n\nIt looked like a faithful little dog that kept wagging its tail and wagging it, never quite managing to get its master to understand how it felt.\n\nSo Kazusa checked how long she had before she had to leave for school and slept with the dog in her arms for the half hour she had left.\n\nIn her arms, it felt strangely warm.");
+  assert.equal(v133Lines.get("wa2mas:digital_novel_5100:5102:46"), "“Setsuna makes no secret of it. She’s so crazy about Haruki it’s almost embarrassing…”\n\nIn fact, since starting college, Takeya and Io had been seeing a lot more of each other, just the two of them.\n\n“But Haruki… Does he really still love Setsuna?”\n\n“I… I don’t know.”\n\n“Even you don’t know?”\n\nAnd yet, try as they might, they could hardly remember a time they’d talked about themselves.\n\n“He still feels so damn guilty about what happened.”\n\n“Well… considering what he did, he ought to.”\n\n“And he knows that better than anybody.”\n\nThey always started in without so much as a toast. Instead of blossoming, the conversation would wither on the vine over the same old question. When they both agreed there was a limit to how fruitless a discussion could get, they’d call it a night.");
 
   const v135Payloads = await Promise.all(
     [
@@ -386,34 +317,34 @@ test("publishes the inherited repairs through the v1.3.6 corrections", async () 
     v135Payloads.flatMap((payload) => payload.lines).map((line) => [line.ref, line.english]),
   );
   const expectedV135 = {
-    "wa2:coda:3001:54": "So now, instead of the old “vast but controlled” workload, I’ve got a vast, chaotic mountain of work in front of me.",
-    "wa2:cc:2411:1070": "Even talking about the weather isn’t boring. No—the pleasure is in being able to share a boring conversation again.",
-    "wa2:cc:2411:1071": "Three hours have passed since I met Setsuna just after noon. Three gentle hours, unbroken as a miracle.",
-    "wa2:cc:2411:1123": "By now, it must be impossible to tell whether that red liquid came from Setsuna or from me.",
+    "wa2:coda:3001:54": "Where once I’d had ‘a mountain of work, all neatly organized,’ I now had ‘a mountain of work in utter chaos.’",
+    "wa2:cc:2411:1070": "Even talking about the weather isn’t boring.\nNo. What’s fun is that we can have a boring conversation.",
+    "wa2:cc:2411:1071": "It’s been three hours now since I met Setsuna a little after noon. Three hours, and by some miracle the time’s still slipping by just as easily.",
+    "wa2:cc:2411:1123": "By now, who could tell whether that red liquid came from Setsuna or from me?",
     "wa2:cc:2412:31": "She hasn’t been doing much with Watos lately.\nInstead, Chiaki seems to be auditioning\nfor every major theater company she can find.",
-    "wa2:cc:2412:41": "The problem is, she really does have talent.\nIt can blow every common-sense lecture of mine away without even trying.",
-    "wa2:cc:2412:51": "…all while pressing both her open hands against my chest.",
-    "wa2:cc:2412:52": "With that kind of “promise” in force,\nI can’t even dodge the question.",
+    "wa2:cc:2412:41": "That’s the trouble with her. She’s talented.\nAnd there goes my whole argument for being practical.",
+    "wa2:cc:2412:51": "…with both palms pressed flat against my chest.",
+    "wa2:cc:2412:52": "When she calls in our “promise” like that, I can’t even dodge the question.",
     "wa2:cc:2412:56": "Even so, our “promise” is still going strong.",
-    "wa2:cc:2412:64": "But ever since “that day,”\nit’s been Chiaki’s signature move instead.",
+    "wa2:cc:2412:64": "But look what’s become of our “promise” since “that day.” It’s Chiaki’s secret weapon now.",
     "wa2:cc:2412:65": "Because in this kind of game,\nI never stand a chance against her…",
-    "wa2:cc:2412:70": "Besides, I already feel that way. I just haven’t said it aloud…",
-    "wa2:cc:2412:73": "And then the pet cat, knowing she’ll never be cast aside again,\nsuddenly bares herself to me.",
-    "wa2:coda:3901:27": "It is the very opposite of all her bold talk of stealing me away and having me make love to her.",
-    "wa2:coda:3901:33": "She says and does outrageous things. Everything about her—her looks, her position, her manner—is eccentric to the core.",
-    "wa2:coda:3901:37": "In the end, she’s a coward who always falters at the last possible moment. A timid little thing, almost endearingly so.",
-    "wa2:coda:3901:38": "I know her so well it makes me want to cry.",
-    "wa2:coda:3901:48": "Before I know it, I reach up with my now-free right hand and touch Kazusa’s cheek.",
-    "wa2:coda:3901:49": "But that hand is only a decoy. While it holds her attention, my left hand closes around the back of her head and pulls her to me…",
-    "wa2:coda:3901:193": "The moment the tip of my cock presses against Kazusa’s entrance…",
-    "wa2:coda:3901_2:27": "It is the very opposite of all her bold talk of stealing me away and having me make love to her.",
-    "wa2:coda:3901_2:33": "She says and does outrageous things. Everything about her—her looks, her position, her manner—is eccentric to the core.",
-    "wa2:coda:3901_2:37": "In the end, she’s a coward who always falters at the last possible moment. A timid little thing, almost endearingly so.",
-    "wa2:coda:3901_2:38": "I know her so well it makes me want to cry.",
-    "wa2:coda:3901_2:48": "Before I know it, I reach up with my now-free right hand and touch Kazusa’s cheek.",
-    "wa2:coda:3901_2:49": "But that hand is only a decoy. While it holds her attention, my left hand closes around the back of her head and pulls her to me…",
-    "wa2:coda:3901_2:193": "The moment the tip of my cock presses against Kazusa’s entrance…",
-    "wa2mas:kazusa_normal_extra:4009:303": "And now I’m lying to her. Fine? Who am I kidding? I’m not all right at all…",
+    "wa2:cc:2412:70": "Besides, those words… All I’ve done is leave them unsaid…",
+    "wa2:cc:2412:73": "And just like that, now that she knows I won’t abandon her, my house cat lets me see who she really is.",
+    "wa2:coda:3901:27": "So much for all that big talk about stealing me away, about making me sleep with her.",
+    "wa2:coda:3901:33": "She’d say outrageous things like that and act on them, too. Her looks, her standing, the way she carried herself… Nothing about her was ordinary.",
+    "wa2:coda:3901:37": "When it came right down to it, she’d always chicken out at the last second. There was something about how easily she scared that made me want to smile.",
+    "wa2:coda:3901:38": "I knew her so well it made me want to cry.",
+    "wa2:coda:3901:48": "Letting go of Kazusa’s hands had freed my right hand, too. Before I knew it, it was resting on her cheek.",
+    "wa2:coda:3901:49": "But that was a feint… While she was watching my right hand, my left had somehow found its way to the back of her head and held it there…",
+    "wa2:coda:3901:193": "Just as the tip brushed against her opening…",
+    "wa2:coda:3901_2:27": "So much for all that big talk about stealing me away, about making me sleep with her.",
+    "wa2:coda:3901_2:33": "She’d say outrageous things like that and act on them, too. Her looks, her standing, the way she carried herself… Nothing about her was ordinary.",
+    "wa2:coda:3901_2:37": "When it came right down to it, she’d always chicken out at the last second. There was something about how easily she scared that made me want to smile.",
+    "wa2:coda:3901_2:38": "I knew her so well it made me want to cry.",
+    "wa2:coda:3901_2:48": "Letting go of Kazusa’s hands had freed my right hand, too. Before I knew it, it was resting on her cheek.",
+    "wa2:coda:3901_2:49": "But that was a feint… While she was watching my right hand, my left had somehow found its way to the back of her head and held it there…",
+    "wa2:coda:3901_2:193": "Just as the tip brushed against her opening…",
+    "wa2mas:kazusa_normal_extra:4009:303": "And here I am lying to her. Who’s doing well? Who’s fine…?",
   };
   assert.equal(Object.keys(expectedV135).length, 28);
   for (const [ref, expected] of Object.entries(expectedV135)) {
@@ -421,7 +352,7 @@ test("publishes the inherited repairs through the v1.3.6 corrections", async () 
   }
 });
 
-test("publishes representative v1.3.6 source-adjudicated repairs", async () => {
+test("publishes representative v3.0.0 source-adjudicated passages", async () => {
   const payloads = await Promise.all(
     [
       "intro-1002",
@@ -445,16 +376,11 @@ test("publishes representative v1.3.6 source-adjudicated repairs", async () => {
     lines.get("wa2:ic:1006:1355"),
     "“Um, this is Kitahara. Is Setsuna home…?”",
   );
-  assert.equal(lines.get("wa2:cc:2031:651"), "“Yes.”");
-  assert.match(lines.get("wa2:coda:5001:58"), /six out of ten instead of a five/);
-  assert.match(
-    lines.get("wa2mas:digital_novel_5000:5002:4"),
-    /hands kept finding excuses to touch her shoulders, waist, and hands/,
-  );
-  assert.match(
-    lines.get("wa2mas:digital_novel_5100:5101:12"),
-    /every day, she turned them away\.$/,
-  );
+  assert.equal(lines.get("wa2:cc:2031:647"), "“Would you… mind?”");
+  assert.equal(lines.get("wa2:cc:2031:651"), "“No.”");
+  assert.equal(lines.get("wa2:coda:5001:58"), "“If you don’t want people giving you points, you’d be a lot better off blending in with everybody else.”\n\n“What does that mean?”\n\n—Then again, maybe he was just a little above average.\n\nMaybe seven guys. Eight, tops.\n\n“You know how it goes. ‘Look, the class troublemaker’s feeding a cat!’ People give you extra credit just because it’s such a surprise. Blend in and they’ll judge you like anybody else.”\n\n“I don’t want anyone judging me.”\n\n—Well, there was the proof. She might not be lost in admiration, but here she was, looking at him from this close for this long, and she didn’t mind a bit.\n\nShe could probably go right on looking at him like this…");
+  assert.equal(lines.get("wa2mas:digital_novel_5000:5002:4"), "The middle-aged man who took her place made Kazusa do the same thing over and over, no matter how quickly she got it right. And he wouldn’t let her out of the car until her time was up.\n\nIf anything, that was playing by the rules. As a student she had no grounds to complain about that. It was everything else about him that got on her nerves.\n\nThe way he kept finding fault with her driving when as far as she could tell there was nothing wrong with it. His tone every time he took her to task for the way she answered him. Worst of all, the way he kept putting his hands on her shoulders, her waist, her hands…\n\nIt all reminded her of a certain teacher in charge of her year. On her third lesson with him, with ten minutes still on the clock, Kazusa got out of the car.\n\nThere may or may not have been an instructor left writhing in the passenger seat, clutching a certain part of his anatomy. Be that as it may, Kazusa didn’t get her stamp for the lesson, of course. And she never went back.");
+  assert.equal(lines.get("wa2mas:digital_novel_5100:5101:12"), "“Lay off her, Io. Look, Setsuna’s trying to be considerate when she says things like that. Sure, to any other girl it sounds like she’s rubbing it in, but she honestly means about half of it. Which is the really awful part.”\n\n“U-um, Takeya? I think you’re picking on me quite a bit yourself, don’t you?”\n\nYou could hardly blame them for teasing her. Setsuna was as popular as ever in college.\n\nRight from the start, a steady stream of students from one club after another had come to recruit her, even barging into the classroom during freshman orientation. Within days even the staff knew her name.\n\nNo sooner had things quieted down, right after Golden Week, than the Miss Houjou University committee started coming by every day to ask her to enter the first round of preliminaries in June. Every day she politely showed them the door.");
 });
 
 test("releases the one-time install fragment after navigation", async () => {
@@ -812,7 +738,7 @@ test("ships the full clean public script index", async () => {
   const indexPath = new URL("script-data/index.json", exportRoot);
   const index = JSON.parse(await readFile(indexPath, "utf8"));
 
-  assert.equal(index.version, "2.1.0");
+  assert.equal(index.version, "3.0.0");
   assert.equal(index.totalLines, 77198);
   assert.equal(index.routes.length, 4);
   assert.equal(
@@ -935,7 +861,7 @@ test("ships a complete lazy-loaded corpus concordance", async () => {
   assert.equal(index.concordance.schema, "wa2-public-concordance/1");
   assert.equal(index.concordance.totalLines, 77198);
   assert.equal(primary.schema, "wa2-public-concordance/1");
-  assert.equal(primary.version, "2.1.0");
+  assert.equal(primary.version, "3.0.0");
   assert.equal(primary.totalLines, 77198);
   assert.deepEqual(primary.fields, [
     "ref",

@@ -20,10 +20,10 @@ WORKSPACE_ROOT = (
 SOURCE_PATH = WORKSPACE_ROOT / "outputs/wa2-retranslation/data/corpus.jsonl"
 FINAL_PATH = (
     WORKSPACE_ROOT
-    / "outputs/wa2-retranslation/runs/astra_v2/release_v2_0_0"
+    / "outputs/wa2-retranslation/runs/astra_63/release"
     / "materialized_editorial/corpora/main.jsonl"
 )
-FINAL_SHA256 = "c73cb991f5870c3ee28019af3f4f0fbf81ae0f4b814d7e376512eb14094ca2a1"
+FINAL_SHA256 = "b42ff75fe08db32f29df2f89691bd6576b9925ffc233df527482abd686276692"
 SPEAKER_PATH = (
     WORKSPACE_ROOT
     / "outputs/wa2-retranslation/runs/literary_reauthor_v1_2/v1_2_4"
@@ -35,10 +35,10 @@ MAS_SOURCE_PATH = (
 )
 MAS_FINAL_PATH = (
     WORKSPACE_ROOT
-    / "outputs/wa2-retranslation/runs/astra_v2/release_v2_0_0"
+    / "outputs/wa2-retranslation/runs/astra_63/release"
     / "materialized_editorial/corpora/special.jsonl"
 )
-MAS_FINAL_SHA256 = "130814e0878acfadab06c0f1314252ad0a357729930ee8c6289cbce969550d27"
+MAS_FINAL_SHA256 = "982b9f087742cae9577ee50a8671d4815a88693a48d5b2cf433e7f088f0dbcba"
 MAS_SPEAKER_PATH = (
     WORKSPACE_ROOT
     / "outputs/wa2-retranslation/runs/mas_v1/inputs/speaker_labels.json"
@@ -71,8 +71,8 @@ TODOKANAI_SPECIAL_SOURCE_URL = (
     "1AS1v0hceMsYYKEz8l1yTKhu8f3dKAhbu/view?usp=sharing"
 )
 WA2ANALYSIS_SOURCE_URL = "https://wa2analysis.com/"
-PUBLIC_VERSION = "2.1.0"
-PUBLIC_GENERATED_AT = "2026-09-06T00:00:00+00:00"
+PUBLIC_VERSION = "3.0.0"
+PUBLIC_GENERATED_AT = "2026-12-23T00:00:00+00:00"
 TODOKANAI_ARCHIVE_SHA256 = (
     "671408427341185c1331731e4cdc0e3d793b9754beb8e4c1e77e89d3db21ddf3"
 )
@@ -542,9 +542,9 @@ def load_todokanai_runtime_rows() -> list[dict]:
 
 def main() -> None:
     if sha256_file(FINAL_PATH) != FINAL_SHA256:
-        raise SystemExit("pinned v1.3.6 main corpus differs")
+        raise SystemExit("pinned v3.0.0 main corpus differs")
     if sha256_file(MAS_FINAL_PATH) != MAS_FINAL_SHA256:
-        raise SystemExit("pinned v1.3.6 Special Contents corpus differs")
+        raise SystemExit("pinned v3.0.0 Special Contents corpus differs")
 
     sources = read_jsonl(SOURCE_PATH)
     finals = read_jsonl(FINAL_PATH)
@@ -619,6 +619,8 @@ def main() -> None:
             comparison_status = "source_only"
 
         speaker_ja = source.get("speaker", {}).get("ja") or ""
+        if ref == "wa2:cc:2310:22": speaker_ja = "孝宏"
+        if ref in {f"wa2:coda:3018:{n}" for n in range(293,299)}: speaker_ja = ""
         japanese = web_text(source["ja"]["plain"])
         japanese_ruby = web_ruby_text(source["ja"]["raw"], japanese)
         line = {
@@ -631,7 +633,7 @@ def main() -> None:
         }
         addition = audio_additions.get(ref)
         if addition:
-            line.update(whisper_text(addition["english"]))
+            # English now includes the reviewed audio dialogue.
             line["audioJapanese"] = addition["transcript_ja"]
             line["audioAdditions"] = addition["audioAdditions"]
         if japanese_ruby:
@@ -687,6 +689,7 @@ def main() -> None:
         script_id = str(source["script_id"])
         line_id = str(source["line_id"])
         speaker_ja = source.get("speaker_ja") or ""
+        if ref in {f"wa2mas:kazusa_normal_extra:4009:{n}" for n in range(582,593)}: speaker_ja = ""
         japanese = web_mas_text(source["ja_plain"])
         japanese_ruby = web_ruby_text(
             source["ja_raw"], japanese, mas=True

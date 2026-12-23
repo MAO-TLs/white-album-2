@@ -5,9 +5,9 @@ import { SiteFooter } from "./SiteFooter";
 export const dynamic = "force-static";
 
 const completeDownloadUrl =
-  "https://github.com/MAO-TLs/white-album-2/releases/download/v2.1.0/White_Album_2_Complete_English_Release_v2.1.0.zip";
+  "https://github.com/MAO-TLs/white-album-2/releases/download/v3.0.0/White_Album_2_Complete_English_Release_v3.0.0.zip";
 const releaseNotesUrl =
-  "https://github.com/MAO-TLs/white-album-2/releases/tag/v2.1.0";
+  "https://github.com/MAO-TLs/white-album-2/releases/tag/v3.0.0";
 
 export default function Home() {
   return (
@@ -86,7 +86,7 @@ export default function Home() {
         <div className="shell release-grid">
           <div>
             <span className="release-label">Patch version</span>
-            <strong>v2.1.0</strong>
+            <strong>v3.0.0</strong>
           </div>
           <div>
             <span className="release-label">Coverage</span>
@@ -266,7 +266,7 @@ export default function Home() {
             <strong>Movie playback errors on macOS?</strong>
             <p>
               A failure at the Leaf startup logo can indicate missing Wine media
-              libraries, not a failed movie patch. The v2.1.0 macOS hotfix adds{" "}
+              libraries, not a failed movie patch. The included macOS hotfix adds{" "}
               <code>Launch WHITE ALBUM 2 (Sikarugir).command</code> for an existing
               Wine bottle with Sikarugir Template-1.0.11 and engine
               WS12WineSikarugir10.0_6 installed. It loads the complete media
@@ -318,7 +318,7 @@ export default function Home() {
           </div>
           <div>
             <dt>Translator</dt>
-            <dd>GPT-6 Astra</dd>
+            <dd>GPT-6.3 Astra</dd>
           </div>
           <div>
             <dt>Special Thanks</dt>
