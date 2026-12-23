@@ -1498,3 +1498,13 @@ test("Japanese source endings stay outside audio-added spans", () => {
     assert.equal(line.audioJapanese.slice(line.audioAdditions[0][1]), ending);
   }
 });
+
+test('Setsuna drops her voice only for the two questions during the introduction', () => {
+  const {lines} = JSON.parse(readFileSync(new URL('../public/script-data/closing-2031.json', import.meta.url)));
+  for (const [n, text] of [[347, 'What are we calling you?'], [348, 'Are you sure you’re okay with that, Haruki?']]) {
+    const line = lines.find(l => l.ref === 'wa2:cc:2031:' + n);
+    assert.equal(line.whispers.length, 1);
+    assert.equal(line.english.slice(...line.whispers[0]), text);
+    assert.ok(!line.audioJapanese);
+  }
+});

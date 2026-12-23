@@ -17,9 +17,9 @@ Release site and public script browser for the MAO English translation of
 - Optional comparison: Todokanai TL English and the WA2Analysis prose bundled
   with its Special Contents release are displayed only where aligned
 - Complete archive SHA-256:
-  `54f563e68321dec0e0bfc4d44caca2dec7b73811d71900fe08e9aa86e4556e53`
+  `9cf7fd0882a1225e1ce3970f2bc8b2db69c0eba7f35c1080173188a6273d4cc4`
 
-Version 3.0.0 revises 36,919 entries across the main game, Special Contents, digital novels and audio dramas. It retains the audio restorations and macOS launcher from v2.1.0.
+The original v3.0.0 pass revised 36,919 entries across the main game, Special Contents, digital novels and audio dramas. The same-version audio hotfix restores two whisper spans, updates six subtitle passages and adds three sung cues. It retains the audio restorations and macOS launcher from v2.1.0.
 
 See [release notes](RELEASE_NOTES.md) for the changes and verification scope.
 

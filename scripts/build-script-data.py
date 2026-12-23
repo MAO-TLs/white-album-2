@@ -20,10 +20,10 @@ WORKSPACE_ROOT = (
 SOURCE_PATH = WORKSPACE_ROOT / "outputs/wa2-retranslation/data/corpus.jsonl"
 FINAL_PATH = (
     WORKSPACE_ROOT
-    / "outputs/wa2-retranslation/runs/astra_63/release"
+    / "outputs/wa2-retranslation/runs/astra_63/hotfix_audio"
     / "materialized_editorial/corpora/main.jsonl"
 )
-FINAL_SHA256 = "b42ff75fe08db32f29df2f89691bd6576b9925ffc233df527482abd686276692"
+FINAL_SHA256 = "bbf4a12c76b3e5cc42c32b3bfe8b04631e66c2dac3a6b6eca8b3f3a7c92a20a6"
 SPEAKER_PATH = (
     WORKSPACE_ROOT
     / "outputs/wa2-retranslation/runs/literary_reauthor_v1_2/v1_2_4"
@@ -35,7 +35,7 @@ MAS_SOURCE_PATH = (
 )
 MAS_FINAL_PATH = (
     WORKSPACE_ROOT
-    / "outputs/wa2-retranslation/runs/astra_63/release"
+    / "outputs/wa2-retranslation/runs/astra_63/hotfix_audio"
     / "materialized_editorial/corpora/special.jsonl"
 )
 MAS_FINAL_SHA256 = "982b9f087742cae9577ee50a8671d4815a88693a48d5b2cf433e7f088f0dbcba"
