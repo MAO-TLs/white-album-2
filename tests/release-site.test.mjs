@@ -36,7 +36,7 @@ test("exports the release, script, and audit pages", async () => {
   assert.doesNotMatch(home, /Special Contents movie/i);
   assert.doesNotMatch(home, /Special Contents mv000\.pak/i);
   assert.match(home, /Download English patch/i);
-  assert.match(home, /614\.4 MB/i);
+  assert.match(home, /716 MB/i);
   assert.match(home, /Release notes/i);
   assert.match(home, /two translated digital novels/i);
   assert.match(home, /all fifteen main-game movies/i);
@@ -73,8 +73,8 @@ test("exports the release, script, and audit pages", async () => {
   assert.match(home, /href=["']\.\/script\/\?route=closing&amp;script=2001/i);
   assert.match(home, /href=["']\.\/script\/\?route=coda&amp;script=3001/i);
   assert.match(home, /href=["']\.\/script\/\?route=special&amp;script=6001/i);
-  assert.match(home, /wa2-winter-night-960\.webp/i);
-  assert.match(home, /wa2-winter-night\.webp/i);
+  assert.match(home, /wa2-strasbourg-960\.webp/i);
+  assert.match(home, /wa2-strasbourg\.webp/i);
   assert.match(script, /Script browser/i);
   assert.match(script, /Script Version v3\.0\.0/i);
   assert.match(script, /77,198/i);
@@ -1439,9 +1439,9 @@ test("includes GitHub Pages metadata assets", async () => {
   await Promise.all([
     stat(new URL(".nojekyll", exportRoot)),
     stat(new URL("favicon.png", exportRoot)),
-    stat(new URL("wa2-winter-night.png", exportRoot)),
-    stat(new URL("wa2-winter-night.webp", exportRoot)),
-    stat(new URL("wa2-winter-night-960.webp", exportRoot)),
+    stat(new URL("wa2-strasbourg.png", exportRoot)),
+    stat(new URL("wa2-strasbourg.webp", exportRoot)),
+    stat(new URL("wa2-strasbourg-960.webp", exportRoot)),
   ]);
   const [robots, sitemap] = await Promise.all([
     readFile(new URL("robots.txt", exportRoot), "utf8"),

@@ -17,14 +17,14 @@ export default function Home() {
         <picture>
           <source
             media="(max-width: 900px)"
-            srcSet="./wa2-winter-night-960.webp"
+            srcSet="./wa2-strasbourg-960.webp"
             type="image/webp"
           />
-          <source srcSet="./wa2-winter-night.webp" type="image/webp" />
+          <source srcSet="./wa2-strasbourg.webp" type="image/webp" />
           {/* A plain relative fallback survives both local export and the GitHub Pages subpath. */}
           <img
             className="hero-backdrop"
-            src="./wa2-winter-night.png"
+            src="./wa2-strasbourg.png"
             alt=""
             aria-hidden="true"
           />
@@ -32,14 +32,14 @@ export default function Home() {
 <picture>
           <source
             media="(max-width: 900px)"
-            srcSet="./wa2-winter-night-960.webp"
+            srcSet="./wa2-strasbourg-960.webp"
             type="image/webp"
           />
-          <source srcSet="./wa2-winter-night.webp" type="image/webp" />
+          <source srcSet="./wa2-strasbourg.webp" type="image/webp" />
           {/* A plain relative fallback survives both local export and the GitHub Pages subpath. */}
           <img
             className="hero-backdrop hero-backdrop-soft"
-            src="./wa2-winter-night.png"
+            src="./wa2-strasbourg.png"
             alt=""
             aria-hidden="true"
           />
@@ -75,7 +75,7 @@ export default function Home() {
                 <span aria-hidden="true">→</span>
               </a>
             </div>
-            <p className="compatibility">Japanese Extended Edition required · Windows + Wine/CrossOver · 614.4 MB · <a href="#install">Installation instructions</a> · <a href={releaseNotesUrl}>Release notes</a></p>
+            <p className="compatibility">Japanese Extended Edition required · Windows + Wine/CrossOver · 716 MB · <a href="#install">Installation instructions</a> · <a href={releaseNotesUrl}>Release notes</a></p>
           </div>
 
           <div aria-hidden="true" />

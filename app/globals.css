@@ -94,7 +94,7 @@ select {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 63% 55%;
 }
 
 .nav {
@@ -1865,7 +1865,7 @@ footer {
   }
 
   .hero-backdrop {
-    object-position: 78% center;
+    object-position: 71% center;
   }
 
   .hero::after {

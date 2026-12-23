@@ -22,10 +22,10 @@ export const metadata: Metadata = {
     siteName: "MAO Translations",
     images: [
       {
-        url: "https://mao-tls.github.io/white-album-2/wa2-winter-night.png",
-        width: 1731,
-        height: 909,
-        alt: "A snowflake over quiet snowfields at night",
+        url: "https://mao-tls.github.io/white-album-2/wa2-strasbourg.png",
+        width: 1983,
+        height: 793,
+        alt: "Snow falling over a lamp-lit street in Strasbourg",
       },
     ],
     type: "website",

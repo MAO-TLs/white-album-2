@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     siteName: "MAO Translations",
     images: [
       {
-        url: "./wa2-winter-night.png",
-        width: 1731,
-        height: 909,
-        alt: "A snowflake over quiet snowfields at night",
+        url: "./wa2-strasbourg.png",
+        width: 1983,
+        height: 793,
+        alt: "Snow falling over a lamp-lit street in Strasbourg",
       },
     ],
     type: "website",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     title: "WHITE ALBUM 2 English Translation",
     description:
       "Download the complete release or browse all 77,198 Japanese and English lines.",
-    images: ["./wa2-winter-night.png"],
+    images: ["./wa2-strasbourg.png"],
   },
 };
 
